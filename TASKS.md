@@ -17,8 +17,8 @@ Camino crítico: Fase 1 → 2 → 3 → 5/6 (≈80 % del día). Fases 7 y 8 en p
 | Fase | Estimación | Commit sugerido | Aprobación |
 |---|---|---|---|
 | 1. Inicialización Angular | 0,5–1 h | `feat(setup): scaffold standalone Angular app with CDK` | ☑ |
-| 2. Modelos y utilidades | 1–1,5 h | `feat(core): add domain models and pure stats utilities` | ☐ |
-| 3. Estado y persistencia | 2,5–3,5 h | `feat(state): add versioned storage and FlowDesk store` | ☐ |
+| 2. Modelos y utilidades | 1–1,5 h | `feat(core): add domain models and pure stats utilities` | ☑ |
+| 3. Estado y persistencia | 2,5–3,5 h | `feat(state): add versioned storage and FlowDesk store` | ☑ |
 | 4. Layout, routing y diseño | 2–3 h | `feat(layout): add shell, lazy routing and design tokens` | ☐ |
 | 5. Gestión de proyectos | 2–2,5 h | `feat(projects): add project CRUD and demo-data removal` | ☐ |
 | 6. Tareas y Kanban | 2,5–3,5 h | `feat(kanban): add task forms and drag-and-drop board` | ☐ |
@@ -43,17 +43,20 @@ Camino crítico: Fase 1 → 2 → 3 → 5/6 (≈80 % del día). Fases 7 y 8 en p
 
 | ID | Tarea | Descripción | Trazado | Pri | Dep. | Archivos | Aceptación / Verificación | Estado |
 |---|---|---|---|---|---|---|---|---|
-| F2-01 | Modelos de dominio | `Project`, `Task`, `FocusSession`; enums `TaskStatus`, `Priority`; Project **sin** campo de estado | RF-01/02/05, ARCH §4 | P0 | F1-03 | `core/models/*.ts` | Tipos estrictos, sin `any`, nombres en inglés | ☐ |
-| F2-02 | Constantes e IDs | Clave/versión de storage, `POMODORO_SECONDS=1500`, `createId()` con `crypto.randomUUID()` | RF-05/06, ARCH §4/8/9 | P0 | F2-01 | `core/utils/ids.ts`, `core/models/enums.ts` | Sin constantes mágicas fuera de utilidades | ☐ |
-| F2-03 | Utilidades estadísticas puras | `projectProgress`, `isProjectCompleted`, `dashboardStats` | RF-04, ARCH §5 | P0 | F2-01 | `core/utils/stats.ts` (+ spec) | Tests: 0 tareas→0 %; completado solo con ≥1 tarea y todas completadas | ☐ |
+| F2-01 | Modelos de dominio | `Project`, `Task`, `FocusSession`; enums `TaskStatus`, `Priority`; Project **sin** campo de estado | RF-01/02/05, ARCH §4 | P0 | F1-03 | `core/models/*.ts` | Tipos estrictos, sin `any`, nombres en inglés | ☑ |
+| F2-02 | Constantes e IDs | Clave/versión de storage, `POMODORO_SECONDS=1500`, `createId()` con `crypto.randomUUID()` | RF-05/06, ARCH §4/8/9 | P0 | F2-01 | `core/utils/constants.ts`, `core/utils/ids.ts` (+ spec), `core/models/enums.ts` | Sin constantes mágicas fuera de utilidades | ☑ |
+| F2-03 | Utilidades estadísticas puras | `projectProgress`, `isProjectCompleted`, `dashboardStats` | RF-04, ARCH §5 | P0 | F2-01 | `core/utils/stats.ts` (+ spec) | Tests: 0 tareas→0 %; completado solo con ≥1 tarea y todas completadas | ☑ |
+
+> Fases 2 y 3 aprobadas por el Tech Lead (2026-12-14), pendientes
+> únicamente de formalizar sus commits.
 
 ## Fase 3 — Gestión de estado y persistencia
 
 | ID | Tarea | Descripción | Trazado | Pri | Dep. | Archivos | Aceptación / Verificación | Estado |
 |---|---|---|---|---|---|---|---|---|
-| F3-01 | StorageService | Sobre `flowdesk:v1`; load/save con resultados tipados; valida datos externos con `unknown`; corrupto/versión incompatible intactos; cuota tipada | RF-06, ARCH §9 | P0 | F2-02 | `core/services/storage.ts` (+ spec) | Specs: round-trip, ausente→empty, corrupto no sobrescribe, incompat., cuota | ☐ |
-| F3-02 | FlowDeskStore | Signals privados + `asReadonly()`; CRUD inmutable proyectos/tareas/sesiones; validaciones; cascadas proyecto (confirmada en UI) y tarea; `deleteDemoData()` elimina **solo** los proyectos semilla y sus cascadas, preservando los datos del usuario; persiste tras mutación; `persistenceError` | RF-01/02/06, ARCH §5/6 | P0 | F3-01, F2-03 | `core/services/flowdesk-store.ts` (+ spec) | Specs: obligatorios, proyecto existente, único estado, cascadas, inmutabilidad, demo borrada con datos de usuario intactos | ☐ |
-| F3-03 | Seed demo | 3 proyectos con tareas y sesiones solo si la clave no existe; IDs de proyecto **deterministas** exportados como `DEMO_PROJECT_IDS` para identificar la demo sin tocar el modelo | RF-06, ARCH §9 | P0 | F3-02 | `core/utils/seed.ts` (+ spec) | Primera carga siembra; tras borrar demo y recargar no reaparecen; `DEMO_PROJECT_IDS` identifica solo la demo | ☐ |
+| F3-01 | StorageService | Sobre `flowdesk:v1`; load/save con resultados tipados; valida datos externos con `unknown`; corrupto/versión incompatible intactos; cuota tipada | RF-06, ARCH §9 | P0 | F2-02 | `core/services/storage.ts` (+ spec) | Specs: round-trip, ausente→empty, corrupto no sobrescribe, incompat., cuota | ☑ |
+| F3-02 | FlowDeskStore | Signals privados + `asReadonly()`; CRUD inmutable proyectos/tareas/sesiones; validaciones; cascadas proyecto (confirmada en UI) y tarea; `deleteDemoData()` elimina **solo** los proyectos semilla y sus cascadas, preservando los datos del usuario; persiste tras mutación; `persistenceError` | RF-01/02/06, ARCH §5/6 | P0 | F3-01, F2-03 | `core/services/flowdesk-store.ts` (+ spec) | Specs: obligatorios, proyecto existente, único estado, cascadas, inmutabilidad, demo borrada con datos de usuario intactos | ☑ |
+| F3-03 | Seed demo | 3 proyectos con tareas y sesiones solo si la clave no existe; IDs de proyecto **deterministas** exportados como `DEMO_PROJECT_IDS` para identificar la demo sin tocar el modelo | RF-06, ARCH §9 | P0 | F3-02 | `core/utils/seed.ts` (+ spec) | Primera carga siembra; tras borrar demo y recargar no reaparecen; `DEMO_PROJECT_IDS` identifica solo la demo | ☑ |
 
 ## Fase 4 — Layout, routing y sistema de diseño
 
