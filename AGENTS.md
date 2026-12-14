@@ -1,187 +1,77 @@
-# AGENTS.md — FlowDesk
+# FlowDesk
 
-## 1. Project Context
+Aplicación web de productividad para desarrolladores, orientada a la gestión de proyectos, tareas, Kanban y sesiones de concentración.
 
-FlowDesk es una aplicación web de productividad para desarrolladores independientes y estudiantes de ingeniería de software.
+Prioridades: correctitud, mantenibilidad, simplicidad, seguridad y experiencia de usuario.
 
-El proyecto utiliza Angular y TypeScript como tecnologías principales.
+## Fuentes de verdad
 
-La prioridad es entregar un MVP funcional, mantenible, responsive y visualmente consistente, evitando la sobreingeniería.
+- `REQUIREMENTS.md`: requisitos y reglas de negocio.
+- `docs/ARCHITECTURE.md`: arquitectura técnica vigente.
+- `TASKS.md`: incrementos, dependencias y estados.
+- `docs/adr/`: decisiones técnicas aprobadas.
+- `docs/PROGRESS.md`: bitácora de continuidad.
+- `docs/REVIEW_CURRENT.md`: auditoría activa.
+- `docs/reviews/`: historial de auditorías cerradas.
 
-## 2. Source of Truth
+Ante contradicciones o ambigüedades, informar al Tech Lead antes de implementar.
 
-Antes de planificar o implementar una tarea, consultar los documentos relevantes:
+## Stack y estructura
 
-- `REQUIREMENTS.md`: requisitos, alcance y reglas de negocio.
-- `docs/ARCHITECTURE.md`: arquitectura y decisiones técnicas aprobadas.
-- `TASKS.md`: tareas, prioridades y progreso de implementación.
-- `README.md`: información general y comandos del proyecto, cuando esté disponible.
+- Angular standalone, TypeScript strict, Signals, Angular Router, Reactive Forms, Angular CDK, CSS nativo, LocalStorage y Vitest.
+- `src/app/core/`: modelos, servicios, estado y utilidades.
+- `src/app/features/`: funcionalidades organizadas por dominio.
+- `src/app/shared/`: componentes reutilizables.
+- `core` no depende de `features`; las funcionalidades no se importan directamente entre sí.
 
-Consultar también el código existente relacionado con la tarea.
+## Comandos de verificación
 
-No asumir requisitos que no estén documentados.
+- Desarrollo: `npm start`
+- Instalación reproducible: `npm ci`
+- Typecheck: `npx tsc --noEmit -p tsconfig.app.json`
+- Typecheck de tests: `npx tsc --noEmit -p tsconfig.spec.json`
+- Testing: `npx ng test --watch=false`
+- Build: `npx ng build`
+- Revisión Git: `git status --short`, `git diff`, `git diff --check`
 
-Si existe una contradicción entre los documentos, el código o las instrucciones recibidas, comunicarla antes de tomar una decisión que afecte al producto.
+## Roles
 
-## 3. Technology Stack
+- Arquitecto: diseña, planifica y revisa decisiones técnicas. No modifica código.
+- Constructor: implementa el incremento autorizado y sus pruebas.
+- Tester/Auditor: revisa código de forma independiente, añade pruebas y registra hallazgos. No modifica código de producción.
+- Tech Lead humano: aprueba planes, cambios arquitectónicos, riesgos y cierre de incrementos.
 
-Respetar el stack tecnológico aprobado:
+## Reglas no negociables
 
-- Angular con Standalone Components.
-- TypeScript en modo estricto.
-- Angular Signals y Computed.
-- Angular Router.
-- Reactive Forms.
-- Angular CDK DragDrop.
-- CSS nativo con design tokens.
-- LocalStorage.
-- Herramientas de testing proporcionadas por Angular CLI.
+- Un incremento activo a la vez. No adelantar tareas ni ampliar el alcance.
+- No instalar dependencias ni cambiar arquitectura sin autorización.
+- TypeScript estricto, sin `any`, identificadores en inglés y actualizaciones inmutables.
+- Encapsular LocalStorage y validar datos externos en tiempo de ejecución.
+- Mantener las reglas de negocio independientes de la presentación.
+- No introducir secretos, operaciones destructivas ni sobrescribir cambios del usuario.
+- No modificar pruebas para ocultar defectos.
+- No declarar verificaciones exitosas que no se hayan ejecutado.
+- No realizar commits, push ni modificaciones del historial sin autorización humana.
 
-No introducir frameworks, librerías o servicios adicionales sin autorización.
+## Protocolo de trabajo
 
-## 4. Architectural Guidelines
+1. Leer las fuentes de verdad y el código relevante.
+2. Arquitecto: preparar el plan del incremento.
+3. Tech Lead: aprobar el alcance.
+4. Constructor: implementar, validar y marcar el incremento En revisión.
+5. Tester/Auditor: inspeccionar cambios, incluidos archivos sin seguimiento, ejecutar pruebas y registrar hallazgos.
+6. Constructor: corregir hallazgos autorizados.
+7. Tester/Auditor: reauditar hasta emitir un veredicto aprobado.
+8. Tech Lead: autorizar el cierre y commit
 
-- Organizar el código por funcionalidades.
-- Respetar la separación entre `core`, `shared` y `features`.
-- Mantener las reglas de negocio centralizadas en el store y las utilidades de dominio.
-- Utilizar servicios para gestionar el estado, la persistencia y el temporizador.
-- Mantener los componentes de presentación desacoplados de la lógica de negocio.
-- Exponer los Signals modificables mediante interfaces de solo lectura.
-- Realizar actualizaciones inmutables del estado.
-- Utilizar Computed para valores derivados.
-- Evitar dependencias circulares.
-- Evitar duplicar estado o lógica de negocio.
-- Mantener LocalStorage encapsulado en StorageService.
-- No introducir capas arquitectónicas que no aporten valor al MVP.
+## Convenciones de idioma
 
-## 5. Coding Standards
-
-### TypeScript
-
-- Utilizar tipado estricto.
-- Evitar `any`.
-- Utilizar `unknown` cuando se trabaje con datos externos no validados.
-- Definir interfaces y tipos explícitos para los modelos de dominio.
-- Preferir funciones pequeñas y con responsabilidades claras.
-- Utilizar nombres descriptivos en inglés.
-- Evitar constantes mágicas.
-- No utilizar comentarios para justificar código innecesariamente complejo.
-- Documentar decisiones o comportamientos que no sean evidentes.
-
-### Angular
-
-- Utilizar Standalone Components.
-- Preferir `inject()` para la inyección de dependencias.
-- Utilizar Signals para el estado reactivo local y compartido.
-- Utilizar `computed()` para valores derivados.
-- Preferir `input()` y `output()` en componentes nuevos.
-- Utilizar `@if`, `@for` y `@switch` para el control de flujo.
-- Utilizar identificadores estables en las expresiones `track`.
-- Utilizar Reactive Forms para formularios.
-- Utilizar ChangeDetectionStrategy.OnPush cuando corresponda.
-- Gestionar correctamente el ciclo de vida de suscripciones y temporizadores.
-- Utilizar RxJS cuando aporte valor, sin duplicar el estado gestionado por Signals.
-
-### HTML y CSS
-
-- Utilizar HTML semántico.
-- Mantener consistencia visual mediante design tokens.
-- Diseñar interfaces responsive.
-- Incluir estados de error, vacío y confirmación cuando corresponda.
-- Mantener accesibilidad básica mediante etiquetas, navegación por teclado y contraste adecuado.
-- Evitar estilos duplicados y valores arbitrarios.
-- No utilizar dependencias visuales adicionales sin autorización.
-
-## 6. Guardrails
-
-El agente no debe:
-
-- Ampliar el alcance del MVP sin autorización.
-- Implementar funcionalidades P2 antes de completar P0 y P1.
-- Modificar archivos no relacionados con la tarea.
-- Cambiar decisiones arquitectónicas aprobadas sin autorización.
-- Instalar nuevas dependencias sin aprobación.
-- Introducir un backend, autenticación o bases de datos externas.
-- Almacenar credenciales, tokens o secretos en el código.
-- Eliminar archivos o datos del usuario sin autorización.
-- Sobrescribir silenciosamente datos persistidos corruptos.
-- Desactivar pruebas o validaciones para ocultar errores.
-- Utilizar datos simulados como sustituto de funcionalidades reales sin comunicarlo.
-- Ejecutar comandos destructivos.
-- Realizar commits, push o modificaciones del historial de Git sin autorización.
-- Revertir cambios existentes del usuario.
-
-Si una tarea requiere alguna de estas acciones, detenerse y solicitar aprobación.
-
-## 7. Development Workflow
-
-### Phase 1 — Understand
-
-- Leer la tarea solicitada.
-- Consultar la documentación relevante.
-- Inspeccionar los archivos existentes.
-- Identificar requisitos, dependencias y restricciones.
-
-### Phase 2 — Plan
-
-- Proponer los cambios necesarios.
-- Identificar los archivos que serán creados o modificados.
-- Identificar riesgos y casos límite.
-- Definir criterios de aceptación y validación.
-
-Las tareas nuevas, los cambios arquitectónicos y las modificaciones de alto impacto requieren aprobación antes de implementarse.
-
-Las correcciones menores directamente relacionadas con una tarea aprobada pueden realizarse sin solicitar una nueva aprobación.
-
-### Phase 3 — Implement
-
-- Implementar únicamente el alcance aprobado.
-- Realizar cambios pequeños y coherentes.
-- Reutilizar componentes y servicios existentes.
-- Mantener el proyecto en un estado compilable.
-- Evitar refactorizaciones no relacionadas con la tarea.
-
-### Phase 4 — Validate
-
-- Revisar los cambios realizados.
-- Ejecutar las pruebas relevantes.
-- Verificar la compilación.
-- Comprobar los criterios de aceptación.
-- Corregir errores relacionados con la implementación.
-
-No declarar una validación exitosa si no se ha ejecutado.
-
-### Phase 5 — Report
-
-- Resumir los cambios implementados.
-- Informar los resultados de las validaciones.
-- Identificar riesgos, errores o limitaciones pendientes.
-- Actualizar el estado de la tarea en TASKS.md cuando corresponda.
-- Esperar nuevas instrucciones antes de comenzar otra tarea.
-
-## 8. Testing Guidelines
-
-Priorizar pruebas unitarias sobre:
-
-- Reglas de negocio.
-- Creación y eliminación de proyectos.
-- Validación de tareas.
-- Cambios de estado.
-- Cálculo de progreso.
-- Eliminación en cascada.
-- Persistencia y recuperación de datos.
-- Transiciones del temporizador.
-- Registro de sesiones de concentración.
-
-Las pruebas deben verificar comportamientos observables y no detalles internos innecesarios.
-
-Utilizar las herramientas de testing disponibles en el proyecto.
-
-No añadir nuevas herramientas de testing sin autorización.
-
-## 9. Definition of Done
-
-Una tarea se considera completada cuando:
-
-- Cumple los requisitos y criterios de aceptación.
-- Respeta
+- Las instrucciones, planes, documentación técnica e informes
+  de auditoría deben redactarse en español.
+- Los identificadores del código deben escribirse en inglés.
+- Los mensajes de commit deben escribirse en inglés y seguir
+  Conventional Commits.
+- La interfaz de usuario debe estar en español.
+- Los agentes deben comunicarse con el Tech Lead en español.
+- Las propiedades de configuración y los comandos deben
+  conservar su sintaxis original.
