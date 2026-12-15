@@ -1,59 +1,86 @@
-# Flowdesk
+# FlowDesk
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Aplicación web de productividad para organizar proyectos, gestionar tareas y
+acompañar sesiones de concentración. Está dirigida a desarrolladores independientes
+y estudiantes de ingeniería.
 
-## Development server
+> **Estado:** proyecto en desarrollo. El alcance del MVP está definido, pero algunas
+> funcionalidades y flujos de usuario todavía están incompletos. No se considera una
+> versión final.
 
-To start a local development server, run:
+## Funcionalidades previstas
 
-```bash
-ng serve
-```
+- Gestión de proyectos y tareas.
+- Tablero Kanban con tareas agrupadas por estado.
+- Dashboard con métricas de productividad y progreso.
+- Temporizador de concentración Pomodoro.
+- Persistencia local en el navegador mediante `LocalStorage`.
+- Datos de demostración para la primera inicialización.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+La integración con GitHub es opcional y no forma parte del núcleo del MVP.
 
-## Code scaffolding
+## Tecnologías
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Angular standalone y TypeScript estricto.
+- Angular Signals y Angular Router.
+- Angular CDK para interacciones del tablero.
+- CSS nativo con variables de diseño.
+- `LocalStorage` para persistencia local.
+- Vitest para pruebas unitarias.
 
-```bash
-ng generate component component-name
-```
+## Requisitos previos
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Versiones declaradas: Node.js `24.22.2` en CI y npm `11.19.1` en
+`package.json`.
 
-```bash
-ng generate --help
-```
+## Instalación y ejecución
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Desde la raíz del proyecto:
 
 ```bash
-ng test
+npm ci
+npm start
 ```
 
-## Running end-to-end tests
+Abre [http://localhost:4200](http://localhost:4200) en el navegador. El servidor de
+desarrollo recarga la aplicación cuando cambian los archivos fuente.
 
-For end-to-end (e2e) testing, run:
+## Verificación
 
 ```bash
-ng e2e
+# Typecheck de la aplicación
+npx tsc --noEmit -p tsconfig.app.json
+
+# Typecheck de las pruebas
+npx tsc --noEmit -p tsconfig.spec.json
+
+# Pruebas unitarias
+npx ng test --watch=false
+
+# Build de producción
+npx ng build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+El build de producción está pendiente de validación en GitHub Actions. En Windows,
+Smart App Control puede bloquear el binario nativo de Rolldown; no desactives las
+protecciones del sistema ni cambies dependencias para eludir ese bloqueo. La
+validación prevista es ejecutar el build en CI sobre Linux.
 
-## Additional Resources
+## Estructura del proyecto
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```text
+src/app/
+  core/       Modelos, servicios, estado y utilidades del dominio
+  features/   Páginas y funcionalidades organizadas por dominio
+  shared/     Componentes de interfaz reutilizables
+```
+
+El dominio se mantiene en `core`; las funcionalidades no deben depender directamente
+unas de otras.
+
+## Documentación
+
+- [Requisitos del producto](./REQUIREMENTS.md)
+- [Arquitectura frontend](./docs/ARCHITECTURE.md)
+- [Plan de tareas](./TASKS.md)
+- [Estado del desarrollo](./docs/PROGRESS.md)
