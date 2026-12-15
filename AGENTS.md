@@ -75,3 +75,7 @@ Ante contradicciones o ambigüedades, informar al Tech Lead antes de implementar
 - Los agentes deben comunicarse con el Tech Lead en español.
 - Las propiedades de configuración y los comandos deben
   conservar su sintaxis original.
+
+  - `docs/PLAN_CURRENT.md`: plan vigente y decisiones
+  aprobadas por el Tech Lead para el incremento activo.
+  Su lectura es obligatoria antes de implementar o auditar.
